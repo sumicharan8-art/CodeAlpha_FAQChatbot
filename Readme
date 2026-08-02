@@ -1,0 +1,59 @@
+# CodeAlpha_FAQChatbot
+
+**Crakker** — a desktop FAQ chatbot built with Python (Tkinter) as part of the
+CodeAlpha Artificial Intelligence Internship — Task 2.
+
+## Features
+- Chat-style desktop UI with scrollable conversation history
+- Broad, general-knowledge FAQ set (~45 Q&A pairs): small talk, general knowledge,
+  science/tech basics, and study tips
+- NLP preprocessing pipeline: lowercasing, punctuation removal, tokenization,
+  stopword removal, and lemmatization (NLTK)
+- Matching via **TF-IDF vectorization + cosine similarity** (scikit-learn)
+- Graceful fallback response when no FAQ is a confident match
+- Runs matching in a background thread so the UI never freezes
+
+## Tech Stack
+- Python 3
+- Tkinter (GUI)
+- NLTK (tokenization, stopwords, lemmatization)
+- scikit-learn (TF-IDF, cosine similarity)
+
+## Setup
+
+```bash
+git clone <your-repo-url>
+cd CodeAlpha_FAQChatbot
+pip install -r requirements.txt
+python main.py
+```
+
+On first run, the app automatically downloads the small NLTK data packages
+it needs (punkt, stopwords, wordnet) if they aren't already installed — this
+requires an internet connection just for that one-time download.
+
+## How it works
+1. All FAQ questions are preprocessed (cleaned, tokenized, lemmatized) and
+   converted into TF-IDF vectors when the app starts.
+2. When you type a message, it goes through the same preprocessing and is
+   vectorized the same way.
+3. Cosine similarity is computed between your message and every FAQ question.
+4. The highest-scoring FAQ answer is returned — if the best score is below a
+   confidence threshold, Crakker returns a polite fallback instead of guessing.
+
+## Project Structure
+```
+CodeAlpha_FAQChatbot/
+├── main.py            # Tkinter chat UI
+├── matcher.py          # NLP preprocessing + TF-IDF/cosine similarity engine
+├── faq_data.py          # FAQ question-answer knowledge base
+├── requirements.txt
+└── README.md
+```
+
+## Extending it
+Add more topics by appending `(question, answer)` tuples to `FAQ_PAIRS` in
+`faq_data.py` — no other code changes needed.
+
+## Author
+Built by Charan as part of the CodeAlpha AI Internship.
